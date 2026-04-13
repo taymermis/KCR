@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>KC Royals</title>
+
+<!-- PWA / Home Screen meta -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KC Royals">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#004687">
+<meta name="msapplication-navbutton-color" content="#004687">
+
+<!-- Inline apple-touch-icon -->
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+
+<!-- Inline Web App Manifest -->
+<script>
+const manifestData = {
+  name: "KC Royals Tracker",
+  short_name: "KC Royals",
+  start_url: ".",
+  display: "standalone",
+  background_color: "#004687",
+  theme_color: "#004687",
+  icons: [{
+    src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAHxUlEQVR4nO3dXWxTZRzH8ed0fdnWdi9sA8u2drwlEhiCYQqRbWhgxpiYmHBr4oWJ8UYBo2RL1EAiGAQE4hXxRi8NVyaERGMCg8nbMk2cwaCybqx7g7GXrl1fdlovRspp1/8YrOc5zznP73PXQ9me85xvn562O5vC2o4xgHxsRg8AxIU4gIQ4gIQ4gIQ4gIQ4gIQ4gIQ4gIQ4gIQ4gGQ3egCiuLTvL+3N3ec3GTUScWDlYGxBGXm3SAhxkB2gD9njWLwAyfuQOo6lHHuZ+5A6Dlgc4gAS4gAS4gCS1HEs5Z0umd8NkzoO9qRjL3MZDHEwugDJy2CIY97CDlAGQxwZ2hpQxjzEASTEASTE8Yj2MxSZP0/RQhxAQhxAQhyM4ccECYgDSIgDSIgDSIpofzWB/8VFi5x78v/uQn2sI9bKIdurBsH3V6A4ZLu4SPz9FSUO2S4uMsX+ChGHgRcXGXKQzHIxlRBxgJgQB5AQB5CkjsMsz/1GESIO2S4uMsv+ChEHk+/iIlPsryhxMPkuLhJ/fwWKg8l3cZHg+ytWHIzj7Cz9TJPbOalQZTAB48hh7RcLgu+dcHEI/kFlAYm/p8LFAeIwRxwFf0g97Rc0fACGMEcczCSzuURm2Rex4jDLrOlHqBkQK47FCTVxz8xEe2GmOArl2Q6PiQ5qoZgsDrMfIXONX6A4ljhx5ppfLdPtoEBxgGhMGYc4j62lM+OYRYmD27tSyzlI3L6pICWJEgcIyMRxCPLweiKzjHMhE8cBehMiDhM9l5vi3KhQhIhjOUSYRIrIY1sK08cB+rFCHGI+QMUc1VMxPo6CTCLPa9e4fS/D8zI+DhCWdeIw/HGWIc5Ilsk6cUDBGRxHYR9kIjxkrbRHVls5+PwWNvF/11tBWC0OKCAj4zDw17GZ6PsauBpZc+XgP6EWe0KZZ804cuhx5CxZQw7LxsHz4Fk1FMPisOqE6sGoubLsysF4zamFK7cbPQB96XrkLJzFPCuvHLBMxsRh+cdcwRkyY1g5gIQ4gIQ4gGRAHDjheDb85w0rB5AQB5B4x4HnlOXgPHtYOYCEOICEOIDENQ6ccCwfzznEygEkxAEkxAEkfnHghKNQuM0kVg4gIQ4gIQ4gcYoDJxyFxWc+sXIACXEAiUcceE7RA4dZxcoBJMQBJMQBJN3jwAmHfvSeW6wcQEIcQEIcQFJY2zGdvjTONrjZfX6THl8WKweQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQEAeQdPx5DjA7rBxAQhxAQhxAQhxAQhxAQhxAsuafDn17/cOPtg5nbganXe/+vD7nPuvKYydb+itcc5kto1HHgcsNQxGn9m713njz6nBjdTTgjXudaqkjNTtnuz9rvzNRcnPEc23YG52z7APMmnE80fOVs18393udamZLaMZ5sLNhNOrIbPF74x9sGd3hCyvZ/9fjUD0OdU1Z/PXAZCRZ9P3tmh/vVPEaOFeWrX4RjdXRky1BbRn9064PL63RltEWmDy35+7OBWXkcDvUltpp3UZqMOlWjhdXRo6+MlBclMps+W+q+OPOwGT88VS8Vj/V3hRaPAsZyBXHDl/4yI57zqJ0ZsvfEyWfXAmEE0WZLas9iYVl9E27zv9T9fuY+0HMYVfS1SXJxupoW2Dyheoor7EbQKI4WmqnP3950G57XEbveOmhq4FIMmu59b1NYw7NfRhjF/oqT/X41PSjYBJMGQi7BsKuC32Vm6uie/1THAZvCFni2Oufam8K2ZTHR71nzN3xmz+W/VrD7VBb67LOIf58UHqyx5dK53+S6R0v7R0v1WPAIpAiDp872d40aNMc3xsjns+u+RNq7iHfvipSpGQtGz/crqHKsDwp4nBpTj8ZY1eHvIev1ydTeQ653xvX3kymlD/uu/UdnMCkeyk7Gbd/ebMubxmMsQqXqr35MGan7ikD6eKocM0d2XkvZy3JUFg673Y5SRcHY6xp1cxXuwaK7Xn6mIhnPc+uKJ7LeeUiFSniGIo4e8ayTh221URONPe7Hbl93Au7tDcdtvTWmoju4xOVFHEkVKW9y39r1KPduLkqeqI56HFknWR0j7rV7Ncm72y8b5P1rEOKOBhjcdXW0eXvGvJqN25cMftNa7BM8yHLTLKoM1Smvc+W6uj+bcM5r28zNldF928bzvtPFiBLHIyxZEr54nr95cGsY7+hIna6NVip+eD+u96VOa9Q3lr78Nyeu280TPrcCYctXWJP1Xvjb66ZONMa/PbVvvUVMU47wJ0U73NkzKWUwzfqOlKhPZr3vNeWx063Bg92NozH7Iyx0IzzeHdtx0uD2kDWlccObQ9xH6/BJFo55qXSytFbdReDFdqNgbL42d19K0uT8zd/GSg/3l0bV6WbnBwy7n8qzY531/50d4V2Y60ncba1z+dOzN+8GKx4/9e1N0c8i7+QjSRtV7LPUaxErqeVjDRjp3p8CVXZt2E8s/E5d/JMa/BAZ0NoxskYC067Pr0aCJTFd64ON1ZH/N5EmVMttT/6McF/J4tvjHi6hsos/GOCuBwSSJatHpYPcQAJcQAJcQAJcQAJcQAJcQAJcQAJcQAJcQAJcQDpfwBji1WNhTPsAAAAAElFTkSuQmCC",
+    sizes: "180x180",
+    type: "image/png"
+  }]
+};
+const blob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+const manifestURL = URL.createObjectURL(blob);
+const link = document.createElement('link');
+link.rel = 'manifest';
+link.href = manifestURL;
+document.head.appendChild(link);
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --royal-blue: #004687;
+    --royal-dark: #001a33;
+    --gold: #C09A5C;
+    --gold-soft: rgba(192,154,92,.2);
+    --win-green: #2ecc71;
+    --loss-red: #e74c3c;
+    --glass: rgba(255,255,255,.06);
+    --glass-hover: rgba(255,255,255,.12);
+    --text-muted: rgba(255,255,255,.4);
+    --text-dim: rgba(255,255,255,.6);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html, body {
+    height: 100%;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(170deg, var(--royal-blue) 0%, var(--royal-dark) 100%);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+  }
+
+  .shell {
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ---- Crown header ---- */
+  .crown-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 32px 0 12px;
+    animation: fadeDown .5s ease-out;
+  }
+  .crown-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--gold);
+  }
+
+  /* ---- Tab bar ---- */
+  .tab-bar {
+    display: flex;
+    margin: 0 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--glass);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 13px 0;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: transparent;
+    transition: all .2s ease;
+  }
+  .tab-btn.active {
+    color: #fff;
+    background: var(--glass-hover);
+  }
+
+  /* ---- Content ---- */
+  .content {
+    padding: 24px 20px 50px;
+  }
+  .panel { display: none; }
+  .panel.active {
+    display: block;
+    animation: fadeUp .35s ease-out;
+  }
+
+  /* ---- Matchup row ---- */
+  .matchup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+  .team-big {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: 3px;
+  }
+  .at-symbol {
+    font-size: 20px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .score-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .score-dash {
+    font-size: 28px;
+    color: var(--text-muted);
+  }
+
+  .subtitle { text-align:center; font-size:15px; color:var(--text-dim); }
+  .location { text-align:center; font-size:13px; color:var(--text-muted); margin-top:2px; }
+
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,.07);
+    margin: 20px 0;
+  }
+
+  /* ---- Date / time ---- */
+  .date-block { text-align: center; }
+  .date-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .time-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .time-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ---- Countdown ---- */
+  .countdown-section { text-align: center; }
+  .countdown-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .countdown-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .cd-block {
+    background: var(--glass);
+    border-radius: 12px;
+    padding: 14px 12px 10px;
+    min-width: 62px;
+    text-align: center;
+  }
+  .cd-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .cd-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+
+  /* ---- Result badge ---- */
+  .result-badge {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .result-badge .loss { color: var(--loss-red); font-weight: 800; }
+  .result-badge .date { color: var(--text-muted); margin-left: 8px; }
+
+  /* ---- Linescore ---- */
+  .ls-wrap {
+    overflow-x: auto;
+    margin: 0 -8px;
+    padding: 0 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ls-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .ls-table th {
+    text-align: center;
+    padding: 6px 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: .5px;
+  }
+  .ls-table th:first-child { text-align: left; min-width: 42px; }
+  .ls-table td {
+    text-align: center;
+    padding: 8px 5px;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .ls-table td:first-child {
+    text-align: left;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .ls-table .rhe-border { border-left: 2px solid rgba(255,255,255,.12); }
+  .ls-table .scored { font-weight: 800; }
+  .team-gold { color: var(--gold); }
+
+  /* ---- Decisions ---- */
+  .decisions {
+    background: var(--glass);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .dec-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    padding: 5px 0;
+  }
+  .dec-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .dec-w { background: rgba(46,204,113,.15); color: var(--win-green); }
+  .dec-l { background: rgba(231,76,60,.15); color: var(--loss-red); }
+  .dec-s { background: var(--gold-soft); color: var(--gold); }
+
+  /* ---- Recap ---- */
+  .section-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .recap-text {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+
+  /* ---- Key players ---- */
+  .players-box {
+    background: var(--glass);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .player-row {
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .player-row:last-child { border-bottom: none; }
+  .player-name { font-size: 15px; font-weight: 700; }
+  .player-line { font-size: 13px; color: var(--text-muted); margin-top: 1px; }
+
+  /* ---- Animations ---- */
+  @keyframes fadeDown {
+    from { opacity:0; transform:translateY(-12px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(10px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Crown header -->
+  <div class="crown-bar">
+    <svg width="40" height="24" viewBox="0 0 40 24" fill="none">
+      <path d="M2 22L8 6L14 16L20 2L26 16L32 6L38 22H2Z" fill="#C09A5C" stroke="#C09A5C" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="8" cy="5" r="2" fill="#C09A5C"/>
+      <circle cx="20" cy="1" r="2" fill="#C09A5C"/>
+      <circle cx="32" cy="5" r="2" fill="#C09A5C"/>
+    </svg>
+    <span class="crown-title">KC ROYALS</span>
+  </div>
+
+  <!-- Tab bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('next')">Next Game</button>
+    <button class="tab-btn" onclick="switchTab('last')">Last Game</button>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- NEXT GAME -->
+    <div id="panel-next" class="panel active">
+      <div class="matchup">
+        <span class="team-big">KC</span>
+        <span class="at-symbol">@</span>
+        <span class="team-big">DET</span>
+      </div>
+      <div class="subtitle">Detroit Tigers</div>
+      <div class="location">Comerica Park, Detroit</div>
+
+      <div class="divider"></div>
+
+      <div class="date-block">
+        <div class="date-text">Tuesday, April 14</div>
+        <div class="time-text">4:40 PM MT</div>
+        <div class="time-sub">5:40 PM CT</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="countdown-section">
+        <div class="countdown-heading">COUNTDOWN TO FIRST PITCH</div>
+        <div class="countdown-row" id="countdown"></div>
+      </div>
+    </div>
+
+    <!-- LAST GAME -->
+    <div id="panel-last" class="panel">
+      <div class="matchup">
+        <span class="team-big">CWS</span>
+        <span class="score-num">6</span>
+        <span class="score-dash">&ndash;</span>
+        <span class="score-num">5</span>
+        <span class="team-big">KC</span>
+      </div>
+      <div class="result-badge">
+        <span class="loss">LOSS</span>
+        <span class="date">Sunday, April 12</span>
+      </div>
+
+      <div class="ls-wrap">
+        <table class="ls-table">
+          <thead>
+            <tr>
+              <th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+              <th class="rhe-border">R</th><th>H</th><th>E</th>
+            </tr>
+          </thead>
+          <tbody id="linescore"></tbody>
+        </table>
+      </div>
+
+      <div class="decisions" id="decisions"></div>
+
+      <div class="section-heading">RECAP</div>
+      <p class="recap-text">The Royals rallied for 3 in the 3rd and 2 more in the 4th to grab a 5–2 lead, but Noah Cameron couldn't hold it — surrendering homers to Montgomery and Murray. Chicago chipped away with single runs in the 6th and 7th to steal the series finale.</p>
+
+      <div class="section-heading">KEY PERFORMERS</div>
+      <div class="players-box" id="players"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ============ TAB SWITCHING ============
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', (tab === 'next' && i === 0) || (tab === 'last' && i === 1));
+    });
+    document.getElementById('panel-next').classList.toggle('active', tab === 'next');
+    document.getElementById('panel-last').classList.toggle('active', tab === 'last');
+  }
+
+  // ============ COUNTDOWN ============
+  const TARGET = new Date('2026-04-14T22:40:00Z');
+
+  function updateCountdown() {
+    const now = new Date();
+    let diff = TARGET - now;
+    const el = document.getElementById('countdown');
+    if (diff <= 0) {
+      el.innerHTML = '<div style="font-family:Barlow Condensed,sans-serif;font-size:28px;font-weight:900;color:#C09A5C;">Game Time!</div>';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    diff %= 86400000;
+    const h = Math.floor(diff / 3600000);
+    diff %= 3600000;
+    const m = Math.floor(diff / 60000);
+    diff %= 60000;
+    const s = Math.floor(diff / 1000);
+
+    el.innerHTML = [
+      [d, 'DAY'], [h, 'HR'], [m, 'MIN'], [s, 'SEC']
+    ].map(([v, l]) =>
+      `<div class="cd-block">
+        <div class="cd-num">${String(v).padStart(2,'0')}</div>
+        <div class="cd-label">${l}</div>
+      </div>`
+    ).join('');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ============ LINESCORE ============
+  const innings = {
+    CWS: [0,2,0,2,0,1,1,0,0],
+    KC:  [0,0,3,2,0,0,0,0,0],
+  };
+  const rhe = { CWS:{r:6,h:7,e:1}, KC:{r:5,h:6,e:0} };
+
+  const lsBody = document.getElementById('linescore');
+  ['CWS','KC'].forEach(team => {
+    const isKC = team === 'KC';
+    let row = `<td class="${isKC ? 'team-gold' : ''}">${team}</td>`;
+    innings[team].forEach(v => {
+      row += `<td class="${v > 0 ? 'scored' : ''}">${v}</td>`;
+    });
+    row += `<td class="rhe-border scored">${rhe[team].r}</td>`;
+    row += `<td>${rhe[team].h}</td>`;
+    row += `<td>${rhe[team].e}</td>`;
+    lsBody.innerHTML += `<tr>${row}</tr>`;
+  });
+
+  // ============ DECISIONS ============
+  const decs = [
+    { badge:'W', cls:'dec-w', text:'Jordan Leasure (CWS)' },
+    { badge:'L', cls:'dec-l', text:'John Schreiber (KC)' },
+    { badge:'S', cls:'dec-s', text:'Seranthony Domínguez (CWS)' },
+  ];
+  const decEl = document.getElementById('decisions');
+  decs.forEach(d => {
+    decEl.innerHTML += `<div class="dec-row"><span class="dec-badge ${d.cls}">${d.badge}</span>${d.text}</div>`;
+  });
+
+  // ============ KEY PLAYERS ============
+  const players = [
+    { name:'Bobby Witt Jr.', line:'1-5, 2 RBI, 3 BB' },
+    { name:'Carter Jensen', line:'2-4, 1 RBI' },
+    { name:'Isaac Collins', line:'2-4, 1 RBI, 2 R' },
+    { name:'Colson Montgomery (CWS)', line:'2-4, HR, 2 RBI, 2 R' },
+    { name:'Tanner Murray (CWS)', line:'1-2, HR, 2 RBI' },
+  ];
+  const plEl = document.getElementById('players');
+  players.forEach(p => {
+    plEl.innerHTML += `<div class="player-row"><div class="player-name">${p.name}</div><div class="player-line">${p.line}</div></div>`;
+  });
+</script>
+</body>
+</html>
